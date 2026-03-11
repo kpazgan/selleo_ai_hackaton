@@ -1,5 +1,6 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { FormEvent, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
+import type { FormEvent } from 'react'
 import { getMenuAdminDataFn, updateMenuSettingsFn } from '#/lib/server-fns'
 
 export const Route = createFileRoute('/menu/$id/admin/settings')({

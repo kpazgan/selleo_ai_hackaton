@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
-import { FormEvent, useState } from 'react'
+import { useState } from 'react'
+import type { FormEvent } from 'react'
 import { createMenuFn } from '#/lib/server-fns'
 
 export const Route = createFileRoute('/restaurant/$id/menu/new')({

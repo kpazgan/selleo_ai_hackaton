@@ -1,7 +1,7 @@
 import { mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
-import Database from 'better-sqlite3'
-import { drizzle } from 'drizzle-orm/better-sqlite3'
+import { Database } from 'bun:sqlite'
+import { drizzle } from 'drizzle-orm/bun-sqlite'
 import { allergens, categories, dietaryTags } from '#/db/schema'
 import * as schema from '#/db/schema'
 import {
@@ -13,9 +13,9 @@ import {
 const dbFile = resolve(process.cwd(), process.env.DB_FILE ?? 'data/menu-app.db')
 mkdirSync(dirname(dbFile), { recursive: true })
 
-const sqlite = new Database(dbFile)
-sqlite.pragma('journal_mode = WAL')
-sqlite.pragma('foreign_keys = ON')
+const sqlite = new Database(dbFile, { create: true })
+sqlite.exec('PRAGMA journal_mode = WAL;')
+sqlite.exec('PRAGMA foreign_keys = ON;')
 
 let initialized = false
 
@@ -91,17 +91,17 @@ export const db = drizzle(sqlite, { schema })
 function seedLookups() {
   const existingCategories = db.select().from(categories).all()
   if (!existingCategories.length) {
-    db.insert(categories).values(DEFAULT_CATEGORIES).run()
+    db.insert(categories).values([...DEFAULT_CATEGORIES]).run()
   }
 
   const existingAllergens = db.select().from(allergens).all()
   if (!existingAllergens.length) {
-    db.insert(allergens).values(DEFAULT_ALLERGENS).run()
+    db.insert(allergens).values([...DEFAULT_ALLERGENS]).run()
   }
 
   const existingDietaryTags = db.select().from(dietaryTags).all()
   if (!existingDietaryTags.length) {
-    db.insert(dietaryTags).values(DEFAULT_DIETARY_TAGS).run()
+    db.insert(dietaryTags).values([...DEFAULT_DIETARY_TAGS]).run()
   }
 }
 

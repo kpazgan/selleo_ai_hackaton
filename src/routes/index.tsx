@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/react-router'
+import { Link, createFileRoute } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { getLandingDataFn } from '#/lib/server-fns'
 
@@ -11,8 +11,6 @@ type RestaurantRow = {
 export const Route = createFileRoute('/')({
   component: HomePage,
 })
-
-import { createFileRoute } from '@tanstack/react-router'
 
 function formatDate(value: string | number | Date) {
   const date = new Date(value)
